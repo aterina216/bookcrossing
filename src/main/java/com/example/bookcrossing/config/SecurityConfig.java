@@ -27,12 +27,16 @@ public class SecurityConfig {
         return new JwtAuthFilter(jwtService);
     }
 
+    @Bean
+    public JsonAuthEntryPoint entryPoint() { return new JsonAuthEntryPoint(); }
+
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtAuthFilter jwtAuthFilter) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .exceptionHandling(e -> e.authenticationEntryPoint(entryPoint()))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/books/**").permitAll()

@@ -1,4 +1,5 @@
 package com.example.bookcrossing.book;
+import com.example.bookcrossing.user.User;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -53,6 +54,16 @@ public class Book {
     @Column(nullable = false)
     private BookStatus status = BookStatus.ACTIVE;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_id")
+    private User owner;
+
+    @Column(name = "lat")
+    private Double lat;
+
+    @Column(name = "lng")
+    private Double lng;
+
 
     public Book(String title, String author, String city){
         this.title = title;
@@ -72,6 +83,9 @@ public class Book {
     public String getDescription() {return description;}
     public String getPhotoUrl() {return photoUrl;}
     public BookStatus getStatus() {return status;}
+    public User getOwner() { return owner; }
+    public Double getLat() { return  lat; }
+    public Double getLng() { return  lng; }
 
     public void setTitle(String title) {this.title = title;}
     public void setAuthor(String author) {this.author = author;}
@@ -81,4 +95,7 @@ public class Book {
     public void setDescription(String description) {this.description = description;}
     public void setPhotoUrl(String photoUrl) {this.photoUrl = photoUrl;}
     public void setStatus(BookStatus status) {this.status = status;}
+    public void setOwner(User owner) { this.owner = owner; }
+    public void setLat(Double lat) { this.lat = lat; }
+    public void setLng(Double lng) { this.lng = lng; }
 }
